@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "name": "Receipt multiplicity",
+      "query": "SELECT owner, copies FROM receipts"
+    },
+    {
+      "name": "First queued jobs",
+      "mode": "ordered",
+      "query": "SELECT ticket, copies FROM jobs WHERE state = :state ORDER BY ticket LIMIT 2",
+      "params": { "state": "queued" }
+    },
+    {
+      "name": "Legacy kiosk submission",
+      "write": "INSERT INTO jobs(ticket, owner, copies) VALUES(?, ?, ?)",
+      "write_params": ["T15", "Dee", 2],
+      "query": "SELECT state FROM jobs WHERE ticket = ?",
+      "params": ["T15"]
+    },
+    {
+      "name": "Invoice column labels",
+      "mode": "columns",
+      "query": "SELECT ticket, owner, copies FROM jobs"
+    },
+    {
+      "name": "Completed jobs",
+      "query": "SELECT ticket FROM jobs WHERE state = 'printed'"
+    }
+  ]
+}
